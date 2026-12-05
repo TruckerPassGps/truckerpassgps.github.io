@@ -65,6 +65,8 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-he
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 12px; font: 700 20px/1 var(--display); letter-spacing: .4px; text-decoration: none; border: 0; cursor: pointer; }
 .btn.amarillo { background: var(--senal); color: var(--senal-tinta); }
 .btn.verde { background: var(--verde); color: #04210f; }
+.btn.azul { background: #1a73e8; color: #fff; }
+.btn.wa { background: #25d366; color: #04210f; }
 .btn.borde { background: transparent; color: var(--texto); border: 2px solid var(--linea); }
 .btn:hover { filter: brightness(1.08); }
 /* El botón principal: que se vea que es un botón (relieve, flecha y un latido suave) */
@@ -228,8 +230,8 @@ footer a { color: var(--gris); }
     <div class="titulo"><span class="pre" data-i="ePre">Pruébala gratis</span><h2 data-i="dH">Un toque y la tienes</h2><p data-i="dP">Es gratis. Instálala desde Google Play y regístrate en la app. Tarda un minuto.</p></div>
     <div class="pasos uno">
       <div class="paso"><div class="num">↓</div><h3 data-i="dt">Descárgala de Google Play</h3><p data-i="dd">Pulsa el botón e instálala. Con este botón, el código de abajo ya va puesto en la app.</p>
-        <a class="btn amarillo" id="tienda" href="https://play.google.com/store/apps/details?id=com.truckerpass.gps" target="_blank" rel="noopener" data-i="p2c">Descargar en Google Play</a>
-        <a class="btn borde" id="canal" href="https://whatsapp.com/channel/0029VbE6YAG6LwHhcMDtJY0q" target="_blank" rel="noopener" data-i="wa">📢 Canal de WhatsApp</a></div>
+        <a class="btn azul" id="tienda" href="https://play.google.com/store/apps/details?id=com.truckerpass.gps" target="_blank" rel="noopener" data-i="p2c">Descargar en Google Play</a>
+        <a class="btn wa" id="canal" href="https://whatsapp.com/channel/0029VbE6YAG6LwHhcMDtJY0q" target="_blank" rel="noopener" data-i="wa">📢 Canal de WhatsApp</a></div>
     </div>
     <p class="nota" data-i="dn">Solo para Android. Si Google Play dice que no está disponible, puede que tu móvil o tu país aún no estén incluidos.</p>
     <div class="codigo"><p class="invita" id="auto" data-i="auto">✅ Si instalas la app con el botón «Descargar en Google Play» de aquí arriba, este código ya va puesto en la app; si no, ponlo tú al registrarte.</p><p class="invita" id="invita" hidden data-i="inv">🎁 Te ha invitado un compañero. Si instalas la app con el botón «Descargar en Google Play» de aquí arriba, su código ya va puesto; si no, ponlo tú al registrarte. Los dos ganáis puntos.</p><span data-i="cod">Al registrarte en la app, en «Código de invitación o de la beta», pon este código. En cuanto te verifiquemos como camionero te regalamos 500 puntos, además de los 1.250 de bienvenida:</span><code id="codigo">WEB</code><button class="copiar" type="button" id="copiar" data-i="copiar">Copiar</button></div>
