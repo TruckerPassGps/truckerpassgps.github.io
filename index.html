@@ -17,13 +17,13 @@
 /* Concepto: señal de carretera. Fondo de asfalto de noche, amarillo de señal de obra y la tipografía de los carteles
    de autopista (Barlow); el gálibo de 3,8 m como "logo" de lo que hace la app. Una sola apariencia oscura, a propósito. */
 :root {
-  --asfalto: #0d1117;
-  --asfalto-2: #151b24;
-  --linea: #263040;
+  --asfalto: #07080c;
+  --asfalto-2: #0f0f12;
+  --linea: #27272a;
   --texto: #e7ebf1;
   --gris: #9aa6b6;
-  --senal: #f2b632;
-  --senal-tinta: #1a1405;
+  --senal: #10b981; /* (dic. 2026) el verde de la app nueva (antes amarillo #f2b632) */
+  --senal-tinta: #06120d;
   --verde: #22c55e;
   --azul: #3b82f6;
   --rojo: #d62828;
@@ -163,9 +163,67 @@ footer a { color: var(--gris); }
   .beta { grid-template-columns: 1fr; }
   section { padding-block: 48px; }
 }
+
+/* ===== (dic. 2026) Estilo nuevo, como la app: negro, verde, bordes verdes y un sombreado de color en cada recuadro ===== */
+.cab { position: relative; background: #0f0f12; border-bottom: 2px solid var(--senal); border-radius: 0 0 30px 30px; overflow: hidden; }
+.cab::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(16,185,129,.26) 0%, rgba(16,185,129,0) 60%); pointer-events: none; }
+.cab > .wrap { position: relative; }
+.etiqueta { background: transparent; color: var(--senal); border: 2px solid var(--senal); border-radius: 99px; padding: 6px 12px; }
+.hero h1 em { color: var(--senal); }
+.hero p.sub { color: #a1a1aa; }
+.btn { border-radius: 16px; }
+.btn.amarillo { background: var(--senal); color: var(--senal-tinta); }
+.btn.principal { box-shadow: 0 10px 26px rgba(16,185,129,.35); }
+.btn.principal:active { box-shadow: 0 4px 10px rgba(16,185,129,.3); }
+.btn.borde { border: 2px solid rgba(16,185,129,.55); }
+.datos span { background: #141418; border: 1.5px solid var(--linea); border-radius: 12px; padding: 6px 12px; color: #e4e4e7; font-weight: 700; }
+.idiomas select { border: 1.5px solid rgba(16,185,129,.55); border-radius: 12px; }
+.movil .pantalla { border-color: #27272a; }
+.raya { display: none; }
+.titulo .pre { color: var(--senal); }
+.funciones { background: none; border: 0; gap: 12px; overflow: visible; }
+.funcion { position: relative; overflow: hidden; background: #0f0f12; border: 2px solid var(--senal); border-radius: 22px; --c: #3b82f6; }
+.funcion::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--c) 0%, transparent 62%); opacity: .3; pointer-events: none; }
+.funcion > * { position: relative; }
+.funcion:nth-child(2) { --c: #f59e0b; } .funcion:nth-child(3) { --c: #22c55e; } .funcion:nth-child(4) { --c: #ef4444; }
+.funcion:nth-child(5) { --c: #f97316; } .funcion:nth-child(6) { --c: #a78bfa; }
+.funcion .ic { background: var(--c); border-radius: 14px; width: 50px; height: 50px; }
+.funcion p { color: #a1a1aa; }
+.capturas img { border: 2px solid var(--linea); border-radius: 20px; }
+.entrar { background: transparent; color: var(--texto); }
+.entrar > .wrap { position: relative; overflow: hidden; background: #0f0f12; border: 2px solid var(--senal); border-radius: 28px; padding: 30px 22px; }
+.entrar > .wrap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(16,185,129,.28) 0%, rgba(16,185,129,0) 60%); pointer-events: none; }
+.entrar > .wrap > * { position: relative; }
+.entrar .titulo .pre { color: var(--senal); }
+.entrar .titulo p, .entrar .nota, .entrar .canje { color: #a1a1aa; }
+.paso { background: #141418; border: 1.5px solid var(--linea); border-radius: 20px; }
+.paso .num { background: var(--senal); color: var(--senal-tinta); border-radius: 14px; }
+.btn.azul { background: var(--senal); color: var(--senal-tinta); }
+.codigo { background: #141418; border: 2px dashed rgba(16,185,129,.55); }
+.codigo code { background: #07080c; color: var(--senal); border: 1.5px solid rgba(16,185,129,.55); }
+.copiar { background: var(--senal); color: var(--senal-tinta); }
+.beta { position: relative; overflow: hidden; background: #0f0f12; border: 2px solid #f59e0b; border-radius: 22px; }
+.beta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(245,158,11,.25) 0%, rgba(245,158,11,0) 60%); pointer-events: none; }
+.beta > * { position: relative; }
+.preguntas details { background: #0f0f12; border: 1.5px solid var(--linea); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+.preguntas details[open] { border-color: rgba(16,185,129,.6); }
+/* (dic. 2026, el dueño) los dos botones de descarga a todo lo ancho; el de Google Play, el que más se ve */
+.paso .btn { align-self: stretch; width: 100%; }
+#tienda { min-height: 70px; font-size: 25px; background: var(--senal); color: var(--senal-tinta); box-shadow: 0 0 0 4px rgba(16,185,129,.25), 0 12px 30px rgba(16,185,129,.45); animation: latido 2.4s ease-in-out infinite; }
+#tienda::before { content: ""; width: 26px; height: 26px; flex: none; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2306120d' d='M4 2.5v19l15-9.5z'/%3E%3C/svg%3E"); }
+.pasos.uno { max-width: none; }
+@media (max-width: 560px) { #tienda { font-size: 21px; padding: 0 14px; } }
+#canal { min-height: 54px; font-size: 19px; background: transparent; color: #4ade80; border: 2px solid #25d366; }
+@media (max-width: 860px) { .entrar > .wrap { margin-inline: 12px; } }
+@media (max-width: 560px) { .cab { border-radius: 0 0 24px 24px; } .entrar > .wrap { padding: 24px 16px; }
+  /* en el móvil, cada función en una fila: el icono a la izquierda y el texto al lado (más corto de bajar) */
+  .funcion { display: grid; grid-template-columns: 50px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; padding: 16px; }
+  .funcion .ic { grid-row: span 2; }
+  .funcion h3 { font-size: 22px; align-self: center; }
+  .funcion p { font-size: 15px; } }
 </style>
 
-<div class="wrap">
+<div class="cab"><div class="wrap">
   <header class="top">
     <a class="marca" href="#arriba" id="arriba"><img src="img/icono.png" alt="" width="36" height="36">TruckerPass GPS</a>
     <div class="idiomas"><select id="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option><option value="ro">Română</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="bg">Български</option><option value="lt">Lietuvių</option><option value="uk">Українська</option><option value="hu">Magyar</option><option value="tr">Türkçe</option><option value="cs">Čeština</option><option value="ru">Русский</option></select></div>
@@ -192,8 +250,7 @@ footer a { color: var(--gris); }
       <div class="kmcartel"><span data-i="kmTitle">Pausa en 2 h 10</span><small data-i="kmSub">Área de Fraga · vigilada</small></div>
     </div>
   </div>
-</div>
-<div class="raya" aria-hidden="true"></div>
+</div></div>
 
 <section id="funciones">
   <div class="wrap">
